@@ -1,0 +1,578 @@
+html
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinobilim — Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060608;--s1:#0d0d16;--s2:#14141f;--gold:#c9a227;--goldd:#7a6215;--goldb:#e8c467;--red:#991a00;--wh:#ede8d8;--gy:#555568;--gr:#1a6640}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--wh);font-family:'Playfair Display',serif;min-height:100vh;overflow-x:hidden;scroll-behavior:smooth}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--s1) 0,var(--s1) 28px,var(--bg) 28px,var(--bg) 38px);border-bottom:2px solid var(--goldd);z-index:900;pointer-events:none}
+body::after{content:'';position:fixed;bottom:0;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--s1) 0,var(--s1) 28px,var(--bg) 28px,var(--bg) 38px);border-top:2px solid var(--goldd);z-index:900;pointer-events:none}
+.screen{display:none;min-height:100vh;padding:30px 20px;animation:fi .4s ease}
+.screen.active{display:flex;flex-direction:column;align-items:center}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* LANDING */
+#sl{justify-content:center;text-align:center;gap:32px;background:radial-gradient(ellipse at 50% 40%,#1c1030 0%,var(--bg) 70%);position:relative;overflow:hidden}
+#sl .bg-reel{position:absolute;font-size:28vw;opacity:.03;pointer-events:none;animation:rot 40s linear infinite;transform-origin:center}
+@keyframes rot{to{transform:rotate(360deg)}}
+.eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.land-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,14vw,130px);line-height:.88;letter-spacing:6px;text-shadow:0 0 80px rgba(201,162,39,.25)}
+.land-title em{color:var(--gold);font-style:normal;display:block}
+.land-sub{font-style:italic;font-size:17px;color:var(--gy);max-width:380px;line-height:1.6}
+.btn-ent{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:5px;padding:18px 64px;background:transparent;border:2px solid var(--gold);color:var(--gold);cursor:pointer;clip-path:polygon(14px 0%,100% 0%,calc(100% - 14px) 100%,0% 100%);transition:all .3s;position:relative;overflow:hidden}
+.btn-ent::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.btn-ent:hover::before{transform:scaleX(1)}
+.btn-ent:hover{color:var(--bg)}
+.btn-ent span{position:relative;z-index:1}
+
+/* MENU */
+#sm{justify-content:flex-start;gap:28px;max-width:960px;margin:0 auto;width:100%;padding-top:50px}
+.menu-title{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:4px;color:var(--gold);text-align:center;width:100%}
+.sections-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;width:100%}
+.scard{background:var(--s1);border:1px solid var(--s2);border-left:4px solid var(--goldd);padding:26px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,rgba(201,162,39,.06));opacity:0;transition:opacity .3s}
+.scard:hover{border-left-color:var(--gold);transform:translateX(5px);box-shadow:-4px 0 24px rgba(201,162,39,.12)}
+.scard:hover::after{opacity:1}
+.scard-icon{font-size:34px;margin-bottom:10px}
+.scard-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--wh);margin-bottom:6px}
+.scard-desc{font-size:13px;color:var(--gy);font-style:italic;line-height:1.5}
+.scard-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;padding:3px 8px;background:var(--s2);color:var(--gold);margin-top:10px;border:1px solid var(--goldd)}
+
+/* INTRO */
+#si{justify-content:center;align-items:center;gap:28px;text-align:center;max-width:600px;margin:0 auto}
+.int-icon{font-size:76px}
+.int-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:4px;color:var(--gold)}
+.int-desc{font-size:16px;color:var(--gy);line-height:1.7;font-style:italic;max-width:440px}
+.int-rules{background:var(--s1);border-left:3px solid var(--goldd);padding:18px 22px;text-align:left;width:100%}
+.int-rules p{font-family:'Space Mono',monospace;font-size:12px;color:var(--gy);margin-bottom:7px;line-height:1.5}
+.int-rules p b{color:var(--gold)}
+.btn-start{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:5px;padding:20px 72px;background:var(--gold);color:var(--bg);border:none;cursor:pointer;clip-path:polygon(15px 0%,100% 0%,calc(100% - 15px) 100%,0% 100%);transition:all .3s;font-weight:bold}
+.btn-start:hover{background:var(--goldb);box-shadow:0 0 40px rgba(201,162,39,.4);transform:scale(1.03)}
+
+/* QUIZ */
+#sq{max-width:720px;margin:0 auto;width:100%;gap:20px;padding-top:48px}
+.qhdr{display:flex;justify-content:space-between;align-items:center;width:100%;padding-bottom:14px;border-bottom:1px solid var(--s2)}
+.qsname{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold)}
+.qprog{font-family:'Space Mono',monospace;font-size:13px;color:var(--gy)}
+.pbar{width:100%;height:3px;background:var(--s2)}
+.pfill{height:100%;background:linear-gradient(90deg,var(--goldd),var(--gold));transition:width .5s ease}
+.qcont{width:100%;position:relative;padding:28px 28px 24px;background:var(--s1);border:1px solid var(--s2);min-height:280px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.qbignum{position:absolute;right:-4px;top:-10px;font-family:'Bebas Neue',sans-serif;font-size:110px;color:var(--s2);line-height:1;pointer-events:none;user-select:none}
+.qtext{font-size:19px;line-height:1.6;color:var(--wh);z-index:1;position:relative}
+
+/* MCQ */
+.mcq-opts{display:flex;flex-direction:column;gap:9px;z-index:1;position:relative}
+.mopt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:var(--s2);border:1px solid transparent;cursor:pointer;transition:all .2s;text-align:left}
+.mopt:hover{border-color:var(--goldd)}
+.mopt.sel{border-color:var(--gold);background:rgba(201,162,39,.09)}
+.mopt.ok{border-color:#4caf50;background:rgba(76,175,80,.1)}
+.mopt.err{border-color:#ef5350;background:rgba(239,83,80,.09)}
+.mltr{font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--gold);min-width:22px}
+.mtxt{font-size:14px;color:var(--wh);line-height:1.4;padding-top:2px}
+
+/* ACTORS */
+.actor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;z-index:1;position:relative}
+.acard{text-align:center}
+.aphoto{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:2px solid var(--goldd);background:var(--s2);transition:border-color .2s}
+.aname{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold);margin-top:7px;letter-spacing:1px}
+.aavatar{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--s2);border:2px solid var(--goldd);font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--goldd)}
+
+/* MUSIC */
+.music-card{background:var(--s2);padding:22px;border-left:4px solid var(--goldd);z-index:1;position:relative}
+.mc-comp{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold);letter-spacing:2px}
+.mc-track{font-style:italic;font-size:15px;color:var(--gy);margin:3px 0 10px}
+.mc-desc{font-size:14px;color:var(--wh);line-height:1.65}
+.mc-hint{font-family:'Space Mono',monospace;font-size:11px;color:var(--gy);margin-top:8px}
+.btn-yt{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;padding:9px 18px;background:#c00;color:#fff;border:none;cursor:pointer;text-decoration:none;margin-top:12px;transition:all .2s}
+.btn-yt:hover{background:#990000;transform:scale(1.02)}
+
+/* SCENE */
+.scene-frame{background:var(--bg);border:6px solid #181818;border-top:26px solid #181818;border-bottom:26px solid #181818;position:relative;padding:30px 22px;z-index:1;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;width:100%}
+.scene-frame::before,.scene-frame::after{content:'▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪';position:absolute;font-size:7px;color:#252525;letter-spacing:5px}
+.scene-frame::before{top:6px}
+.scene-frame::after{bottom:6px}
+.scene-text{font-style:italic;font-size:17px;line-height:1.7;color:var(--wh);z-index:1;text-shadow:0 2px 20px #000}
+.scene-hint{font-family:'Space Mono',monospace;font-size:10px;color:var(--gold);margin-top:10px;letter-spacing:2px;z-index:1}
+
+/* QUOTE */
+.quote-c{padding:22px 26px;border-left:4px solid var(--gold);position:relative;z-index:1}
+.qmark{font-family:'Bebas Neue',sans-serif;font-size:90px;color:var(--goldd);opacity:.35;line-height:.5;display:block;margin-bottom:8px}
+.qtext{font-style:italic;font-size:21px;line-height:1.6;color:var(--wh)}
+.qchar{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);margin-top:11px;letter-spacing:2px}
+
+/* ANSWER */
+.ans-wrap{width:100%}
+.ans-in{width:100%;padding:13px 16px;background:var(--s2);border:1px solid var(--goldd);color:var(--wh);font-family:'Playfair Display',serif;font-size:17px;outline:none;transition:border-color .2s}
+.ans-in:focus{border-color:var(--gold)}
+.ans-in.ok{border-color:#4caf50;background:rgba(76,175,80,.08)}
+.ans-in.err{border-color:#ef5350;background:rgba(239,83,80,.07)}
+.ans-fb{font-family:'Space Mono',monospace;font-size:11px;margin-top:7px;padding:8px 11px;display:none;border-left:3px solid}
+.ans-fb.show{display:block}
+.ans-fb.ok{color:#66bb6a;border-color:#4caf50;background:rgba(76,175,80,.07)}
+.ans-fb.err{color:#ef5350;border-color:#ef5350;background:rgba(239,83,80,.07)}
+.btn-sub{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:4px;padding:13px 0;background:var(--gold);color:var(--bg);border:none;cursor:pointer;margin-top:10px;transition:all .2s;width:100%;font-weight:bold}
+.btn-sub:hover{background:var(--goldb)}
+.btn-sub:disabled{opacity:.45;cursor:not-allowed}
+.btn-nx{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:4px;padding:13px 0;background:transparent;border:2px solid var(--gold);color:var(--gold);cursor:pointer;margin-top:7px;width:100%;transition:all .2s;display:none}
+.btn-nx:hover{background:var(--gold);color:var(--bg)}
+.btn-mcq-nx{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:4px;padding:13px 0;background:transparent;border:2px solid var(--gold);color:var(--gold);cursor:pointer;transition:all .2s;width:100%;display:none}
+.btn-mcq-nx:hover{background:var(--gold);color:var(--bg)}
+
+/* RESULTS */
+#sr{justify-content:center;text-align:center;gap:26px;max-width:640px;margin:0 auto;padding:60px 20px 80px}
+.res-sname{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.res-score{font-family:'Bebas Neue',sans-serif;font-size:100px;color:var(--gold);line-height:1;text-shadow:0 0 60px rgba(201,162,39,.4)}
+.res-score span{font-size:40px;color:var(--gy)}
+.stars{font-size:32px;letter-spacing:6px}
+.res-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:4px;color:var(--wh)}
+.res-comment{background:var(--s1);border:1px solid var(--goldd);border-left:4px solid var(--gold);padding:22px;font-style:italic;font-size:17px;color:var(--wh);line-height:1.65;text-align:left}
+.res-bd{width:100%;display:flex;flex-direction:column;gap:7px}
+.bdi{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--s1);font-family:'Space Mono',monospace;font-size:11px}
+.bdi .num{color:var(--gy);min-width:22px}
+.bdi .ans{flex:1;color:var(--wh);text-align:left}
+.bdi .tick.ok{color:#66bb6a}
+.bdi .tick.err{color:#ef5350}
+.res-btns{display:flex;gap:14px;width:100%;justify-content:center;flex-wrap:wrap}
+.btn-ry,.btn-rm{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;padding:13px 38px;cursor:pointer;transition:all .2s;border:2px solid var(--gold);color:var(--gold);background:transparent}
+.btn-ry:hover,.btn-rm:hover{background:var(--gold);color:var(--bg)}
+
+/* BACK */
+.btn-bk{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;padding:7px 14px;background:transparent;border:1px solid var(--s2);color:var(--gy);cursor:pointer;align-self:flex-start;transition:all .2s;margin-bottom:4px}
+.btn-bk:hover{border-color:var(--goldd);color:var(--gold)}
+
+/* SPINNER */
+.sp{width:16px;height:16px;border:2px solid var(--goldd);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SCROLL TOP */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--goldd)}
+
+@media(max-width:560px){
+  .land-title{font-size:72px}
+  .sections-grid{grid-template-columns:1fr}
+  .actor-grid{gap:8px}
+  .qcont{padding:20px 16px 18px}
+  .qtext{font-size:16px}
+  .qtext2{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="sl" class="screen active">
+  <div class="bg-reel">🎬</div>
+  <p class="eyebrow">1980 — 2020 · Kino bilimi testi</p>
+  <h1 class="land-title">KINO<em>BILIM</em></h1>
+  <p class="land-sub">Qanchalik haqiqiy kinomansiz? Bilimingizni sinab ko'ring.</p>
+  <button class="btn-ent" onclick="goTo('menu')"><span>TESTNI BOSHLASH</span></button>
+</div>
+
+<!-- MENU -->
+<div id="sm" class="screen">
+  <button class="btn-bk" onclick="goTo('landing')">← ORQAGA</button>
+  <h2 class="menu-title">BO'LIMNI TANLANG</h2>
+  <div class="sections-grid">
+    <div class="scard" onclick="goToIntro(1)">
+      <div class="scard-icon">🎯</div>
+      <div class="scard-name">ODDIY TEST</div>
+      <div class="scard-desc">Kinolar haqida mantiqiy savollar. Rejissyorlar, aktvorlar, yillar, faktlar.</div>
+      <div class="scard-badge">15 SAVOL · TO'G'RI VARIANT</div>
+    </div>
+    <div class="scard" onclick="goToIntro(2)">
+      <div class="scard-icon">📸</div>
+      <div class="scard-name">RASMLARDAN TOPING</div>
+      <div class="scard-desc">3 ta aktyor ko'rsatiladi. Ularni birlashtirgan filmni toping.</div>
+      <div class="scard-badge">15 SAVOL · YOZING</div>
+    </div>
+    <div class="scard" onclick="goToIntro(3)">
+      <div class="scard-icon">🎵</div>
+      <div class="scard-name">BU QAYSI MUSIQA?</div>
+      <div class="scard-desc">Mashhur kino soundtrek tavsifi. Tinglang va filmni aniqlang.</div>
+      <div class="scard-badge">15 SAVOL · YOZING</div>
+    </div>
+    <div class="scard" onclick="goToIntro(4)">
+      <div class="scard-icon">🎞️</div>
+      <div class="scard-name">BU QAYSI FILMDAN?</div>
+      <div class="scard-desc">Mashhur kinolardan tasvirlangan sahnalar. Qaysi film ekanini toping.</div>
+      <div class="scard-badge">15 SAVOL · YOZING</div>
+    </div>
+    <div class="scard" onclick="goToIntro(5)">
+      <div class="scard-icon">💬</div>
+      <div class="scard-name">FILMDAN IQTIBOS</div>
+      <div class="scard-desc">Mashhur filmlardan iqtiboslar. Qaysi filmdan ekanini aniqlang.</div>
+      <div class="scard-badge">15 SAVOL · YOZING</div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div id="si" class="screen">
+  <button class="btn-bk" onclick="goTo('menu')">← BO'LIMLARGA</button>
+  <div id="ii" class="int-icon"></div>
+  <h2 id="it" class="int-title"></h2>
+  <p id="id" class="int-desc"></p>
+  <div class="int-rules">
+    <p>🎬 Har testda <b>15 ta savol</b> beriladi (60 ta savoldan tasodifiy)</p>
+    <p>🌐 Javobni <b>o'zbek, rus yoki ingliz</b> tilida yozing</p>
+    <p>✏️ Mayda xatoliklar — <b>Terminatr → Terminator</b> — qabul qilinadi</p>
+    <p>🔄 Qayta kirganingizda <b>yangi savollar</b> tanlanadi</p>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">TESTNI BOSHLASH</button>
+</div>
+
+<!-- QUIZ -->
+<div id="sq" class="screen">
+  <div class="qhdr">
+    <div id="qsn" class="qsname"></div>
+    <div id="qpg" class="qprog"></div>
+  </div>
+  <div class="pbar"><div id="pf" class="pfill" style="width:0%"></div></div>
+  <div id="qc" class="qcont"><div id="qbn" class="qbignum"></div></div>
+  <div id="aa" class="ans-wrap" style="display:none">
+    <input type="text" id="ai" class="ans-in" placeholder="Film nomini kiriting..." autocomplete="off" autocorrect="off" spellcheck="false">
+    <div id="af" class="ans-fb"></div>
+    <button id="bs" class="btn-sub" onclick="submitAnswer()">TEKSHIRISH</button>
+    <button id="bn" class="btn-nx" onclick="nextQ()">KEYINGISI →</button>
+  </div>
+  <div id="mna" style="display:none;width:100%">
+    <button id="bmn" class="btn-mcq-nx" onclick="nextQ()">KEYINGISI →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="sr" class="screen">
+  <p id="rsn" class="res-sname"></p>
+  <div id="rsc" class="res-score"></div>
+  <div id="rst" class="stars"></div>
+  <h2 id="rtl" class="res-title"></h2>
+  <div id="rcm" class="res-comment"></div>
+  <div id="rbd" class="res-bd"></div>
+  <div class="res-btns">
+    <button class="btn-ry" onclick="restartSec()">QAYTA URINISH</button>
+    <button class="btn-rm" onclick="goTo('menu')">BO'LIMLARGA</button>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+const S = {sec:null,qs:[],cur:0,score:0,done:false,ans:[]};
+
+const META = {
+  1:{name:'ODDIY TEST',icon:'🎯',desc:'Kinolar haqida mantiqiy savollar. To\'g\'ri variantni tanlang.'},
+  2:{name:'RASMLARDAN TOPING',icon:'📸',desc:'3 ta mashhur aktyor ko\'rsatiladi. Ularni birlashtirgan filmni toping va yozing.'},
+  3:{name:'BU QAYSI MUSIQA?',icon:'🎵',desc:'Mashhur kino soundtreki tavsifi. YouTube\'da tinglang va filmni yozing.'},
+  4:{name:'BU QAYSI FILMDAN?',icon:'🎞️',desc:'Mashhur kinolardan sahna tavsifi. Qaysi film ekanini yozing.'},
+  5:{name:'FILMDAN IQTIBOS',icon:'💬',desc:'Mashhur filmlardan iqtiboslar. Iqtibos qaysi filmdan ekanini yozing.'}
+};
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+id.charAt(0)).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goToIntro(sec){
+  S.sec=sec;
+  const m=META[sec];
+  document.getElementById('ii').textContent=m.icon;
+  document.getElementById('it').textContent=m.name;
+  document.getElementById('id').textContent=m.desc;
+  goTo('i');
+}
+
+function getUsed(sec){try{return JSON.parse(sessionStorage.getItem('u'+sec)||'[]')}catch{return[]}}
+function markUsed(sec,ids){
+  const ex=getUsed(sec);
+  sessionStorage.setItem('u'+sec,JSON.stringify([...new Set([...ex,...ids])]));
+}
+
+function pickQs(sec,n=15){
+  const pool=QS['s'+sec];
+  const used=getUsed(sec);
+  let avail=pool.filter(q=>!used.includes(q.id));
+  if(avail.length<n){sessionStorage.removeItem('u'+sec);avail=[...pool];}
+  return avail.sort(()=>Math.random()-.5).slice(0,n);
+}
+
+function startQuiz(){
+  S.qs=pickQs(S.sec);S.cur=0;S.score=0;S.ans=[];S.done=false;
+  document.getElementById('qsn').textContent=META[S.sec].name;
+  goTo('q');
+  renderQ();
+}
+
+function renderQ(){
+  const q=S.qs[S.cur],tot=S.qs.length;
+  document.getElementById('qpg').textContent=`${S.cur+1} / ${tot}`;
+  document.getElementById('pf').style.width=`${(S.cur/tot)*100}%`;
+  document.getElementById('qbn').textContent=S.cur+1;
+  S.done=false;
+  const c=document.getElementById('qc');
+  c.innerHTML='<div class="qbignum" id="qbn">'+( S.cur+1)+'</div>';
+
+  if(S.sec===1) renderMCQ(q,c);
+  else if(S.sec===2) renderActors(q,c);
+  else if(S.sec===3) renderMusic(q,c);
+  else if(S.sec===4) renderScene(q,c);
+  else renderQuote(q,c);
+
+  if(S.sec===1){
+    document.getElementById('aa').style.display='none';
+    document.getElementById('mna').style.display='none';
+  } else {
+    document.getElementById('aa').style.display='block';
+    document.getElementById('mna').style.display='none';
+    const inp=document.getElementById('ai');
+    inp.value='';inp.className='ans-in';
+    const fb=document.getElementById('af');fb.className='ans-fb';fb.textContent='';
+    document.getElementById('bs').style.display='block';
+    document.getElementById('bs').disabled=false;
+    document.getElementById('bs').innerHTML='TEKSHIRISH';
+    document.getElementById('bn').style.display='none';
+    inp.onkeydown=e=>{if(e.key==='Enter'){if(!S.done)submitAnswer();else nextQ();}};
+    setTimeout(()=>inp.focus(),80);
+  }
+}
+
+function renderMCQ(q,c){
+  const d=document.createElement('div');
+  d.className='qtext';d.textContent=q.q;c.appendChild(d);
+  const op=document.createElement('div');op.className='mcq-opts';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('div');b.className='mopt';b.id='mo'+i;
+    b.innerHTML=`<span class="mltr">${'ABCD'[i]}</span><span class="mtxt">${o}</span>`;
+    b.onclick=()=>pickMCQ(i,q.ans);
+    op.appendChild(b);
+  });
+  c.appendChild(op);
+}
+
+function pickMCQ(sel,ans){
+  if(S.done)return;S.done=true;
+  document.querySelectorAll('.mopt').forEach((o,i)=>{
+    if(i===sel)o.classList.add(sel===ans?'ok':'err');
+    if(i===ans&&sel!==ans)o.classList.add('ok');
+    o.onclick=null;
+  });
+  if(sel===ans)S.score++;
+  const q=S.qs[S.cur];
+  S.ans.push({label:q.q.substring(0,40),correct:q.opts[ans],is:sel===ans});
+  document.getElementById('mna').style.display='block';
+  document.getElementById('bmn').style.display='block';
+}
+
+function renderActors(q,c){
+  const t=document.createElement('div');t.className='qtext';
+  t.textContent='Quyidagi 3 ta aktyor birgalikda ishtirok etgan filmni toping:';c.appendChild(t);
+  const g=document.createElement('div');g.className='actor-grid';
+  const colors=['#1a1a2e','#1e1428','#0d1a1a'];
+  q.actors.forEach((a,i)=>{
+    const card=document.createElement('div');card.className='acard';
+    const initials=a.split(' ').map(w=>w[0]).slice(0,2).join('');
+    const av=`https://ui-avatars.com/api/?name=${encodeURIComponent(a)}&size=300&background=${colors[i].slice(1)}&color=c9a227&bold=true&font-size=0.35`;
+    const ph=q.imgs&&q.imgs[i]?q.imgs[i]:'';
+    card.innerHTML=`<img class="aphoto" src="${ph||av}" onerror="this.src='${av}'" alt="${a}" loading="lazy"><div class="aname">${a}</div>`;
+    g.appendChild(card);
+  });
+  c.appendChild(g);
+}
+
+function renderMusic(q,c){
+  const t=document.createElement('div');t.className='qtext';
+  t.textContent='Quyidagi soundtrack qaysi filmdan? (YouTube\'da tinglang)';c.appendChild(t);
+  const yt=`https://www.youtube.com/results?search_query=${encodeURIComponent(q.ytq)}`;
+  const card=document.createElement('div');card.className='music-card';
+  card.innerHTML=`<div class="mc-comp">${q.composer}</div><div class="mc-track">"${q.track}" · ${q.year}</div><div class="mc-desc">${q.desc}</div><div class="mc-hint">💡 ${q.hint}</div><a href="${yt}" target="_blank" class="btn-yt">▶ YouTube'DA TINGLASH</a>`;
+  c.appendChild(card);
+}
+
+function renderScene(q,c){
+  const t=document.createElement('div');t.className='qtext';
+  t.textContent='Quyidagi sahna qaysi filmdan?';c.appendChild(t);
+  const f=document.createElement('div');f.className='scene-frame';
+  f.innerHTML=`<div class="scene-text">${q.scene}</div>${q.hint?`<div class="scene-hint">📽 ${q.hint}</div>`:''}`;
+  c.appendChild(f);
+}
+
+function renderQuote(q,c){
+  const t=document.createElement('div');t.className='qtext';
+  t.textContent='Quyidagi iqtibos qaysi filmdan?';c.appendChild(t);
+  const d=document.createElement('div');d.className='quote-c';
+  d.innerHTML=`<span class="qmark">"</span><div class="qtext">${q.quote}</div>${q.char?`<div class="qchar">— ${q.char}</div>`:''}`;
+  c.appendChild(d);
+}
+
+// ===== VALIDATION (local fuzzy) =====
+function norm(s){
+  return s.toLowerCase()
+    .replace(/[''`]/g,"'")
+    .replace(/[^a-zа-яёöüéèäş0-9\s']/gi,'')
+    .replace(/\b(the|a|an|el|la|le|les|de|das|der|die)\b/gi,'')
+    .replace(/\s+/g,' ').trim();
+}
+function lev(a,b){
+  const m=a.length,n=b.length;
+  const d=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i===0?j:j===0?i:0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+    d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]:1+Math.min(d[i-1][j],d[i][j-1],d[i-1][j-1]);
+  return d[m][n];
+}
+function check(inp,movie,aliases){
+  const u=norm(inp),c=norm(movie);
+  if(!u||u.length<1)return false;
+  if(u===c)return true;
+  if(aliases&&aliases.some(a=>norm(a)===u))return true;
+  if(u.length>=4&&c.includes(u))return true;
+  if(c.length>=3&&u.includes(c))return true;
+  const ml=Math.max(2,Math.floor(c.length*.22));
+  if(lev(u,c)<=ml)return true;
+  if(aliases&&aliases.some(a=>lev(norm(a),u)<=2))return true;
+  // word-by-word
+  const uw=u.split(' ').filter(w=>w.length>2);
+  const cw=c.split(' ');
+  if(uw.length>0&&uw.every(w=>cw.some(cwd=>lev(w,cwd)<=1)))return true;
+  return false;
+}
+
+async function submitAnswer(){
+  if(S.done)return;
+  const inp=document.getElementById('ai');
+  const val=inp.value.trim();
+  if(!val){inp.placeholder='Iltimos javob kiriting!';return;}
+  const q=S.qs[S.cur];
+  const bs=document.getElementById('bs');
+  const fb=document.getElementById('af');
+  bs.disabled=true;
+  bs.innerHTML='<span class="sp"></span> Tekshirilmoqda...';
+  
+  // First try local
+  let ok=check(val,q.movie,q.aliases);
+  
+  // If local says no, try API
+  if(!ok){
+    try{
+      const r=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:30,
+          messages:[{role:'user',content:`Film nomi: "${q.movie}". Foydalanuvchi yozdi: "${val}". To'g'ri javobmi? (imlo xatoliklari, boshqa til qabul qilinsin). Faqat HA yoki YO'Q deb javob ber.`}]
+        })
+      });
+      const d=await r.json();
+      const t=d.content[0].text.trim().toUpperCase();
+      ok=t.startsWith('HA')||t==='YES'||t.startsWith('YES');
+    }catch(e){}
+  }
+  
+  S.done=true;
+  if(ok)S.score++;
+  S.ans.push({label:q.movie,userAns:val,is:ok});
+  inp.className='ans-in '+(ok?'ok':'err');
+  fb.className='ans-fb show '+(ok?'ok':'err');
+  fb.textContent=ok?`✓ To'g'ri! "${q.movie}"`:`✗ Noto'g'ri. To'g'ri javob: "${q.movie}"`;
+  bs.style.display='none';
+  document.getElementById('bn').style.display='block';
+}
+
+function nextQ(){
+  S.cur++;
+  if(S.cur>=S.qs.length){
+    markUsed(S.sec,S.qs.map(q=>q.id));
+    showResults();
+  } else renderQ();
+}
+
+function showResults(){
+  const sc=S.score,tot=S.qs.length,pct=sc/tot;
+  document.getElementById('rsn').textContent=META[S.sec].name;
+  document.getElementById('rsc').innerHTML=`${sc}<span>/${tot}</span>`;
+  const s=pct>=.93?'★★★★★':pct>=.73?'★★★★☆':pct>=.53?'★★★☆☆':pct>=.33?'★★☆☆☆':pct>0?'★☆☆☆☆':'☆☆☆☆☆';
+  document.getElementById('rst').textContent=s;
+  let title,comment;
+  if(sc===tot){title='KINOGURUS!!!';comment='Sen O\'zbekistonda nima qilayapsan?! Nolan bilan ishlashing kerak. Tarantino ham sening fikringni so\'ramoqchi. IMDb saytida reyting qo\'yish uchun akaunt oching — dunyoga kerak!';}
+  else if(sc>=13){title='MUTAXASSIS';comment='Ustoz! IMDb va Kinopoisk saytlari sizning baxolashingizni kutmoqda. Kino tanqidchilik siz uchun yaratilgan — faqat o\'z blogingizni ochishingiz qoldi.';}
+  else if(sc>=10){title='KINO OSHIQSI';comment='Yaxshi natija! Qo\'shnilaringizga kino tavsiya bera olasiz. Faqat ular tinglashni xohlaydimi — bu boshqa savol. Film muhokamasi uchun do\'stlar qidiring!';}
+  else if(sc>=7){title="O'RTA DARAJALI";comment='Yetarli! Kinoteatrga borsangiz, nim qorongʻida o\'tirib ko\'ra olasiz. Repertuarni esa oldindan o\'qib boring, shunda hayratlanmaysiz.';}
+  else if(sc>=4){title='YANGI BOSHLOVCHI';comment='Kino dunyosi bor, siz uni hali kashf qilayapsiz. Netflix, HBO, Kinopoisk — bir yozda Spielberg, Nolan va Fincher filmlarini ko\'ring. Yana bir yildan keyin testga qaytib keling!';}
+  else{title='KINOGA YANGI KELGAN';comment='O\'zbek serialdan boshqa u-bu narsa ko\'rib turda bolajonim! Terminator, Forrest Gump, Titanic — ana shundan boshlang. Yaxshisi shu hafta darhol boshlab yuboring!';}
+  document.getElementById('rtl').textContent=title;
+  document.getElementById('rcm').textContent=comment;
+  const bd=document.getElementById('rbd');bd.innerHTML='';
+  S.ans.forEach((a,i)=>{
+    const d=document.createElement('div');d.className='bdi';
+    d.innerHTML=`<span class="num">${i+1}.</span><span class="ans">${a.label}</span><span class="tick ${a.is?'ok':'err'}">${a.is?'✓':'✗'}</span>`;
+    bd.appendChild(d);
+  });
+  goTo('r');
+}
+
+function restartSec(){goToIntro(S.sec);}
+
+// ===== ALL QUESTIONS =====
+const QS = {
+
+// ===== SECTION 1 — ODDIY TEST (60 MCQ) =====
+s1:[
+{id:'s1_01',q:'\"Titanic\" filmi qaysi yilda chiqdi?',opts:['1994','1995','1997','1999'],ans:2},
+{id:'s1_02',q:'\"The Dark Knight\" filmida Joker rolini kim o\'ynagan?',opts:['Jim Carrey','Jared Leto','Joaquin Phoenix','Heath Ledger'],ans:3},
+{id:'s1_03',q:'\"Forrest Gump\" filmida bosh rolni kim o\'ynagan?',opts:['Tom Cruise','Kevin Costner','Brad Pitt','Tom Hanks'],ans:3},
+{id:'s1_04',q:'\"The Matrix\" filmida Neo rolini kim o\'ynagan?',opts:['Brad Pitt','Will Smith','Keanu Reeves','Matt Damon'],ans:2},
+{id:'s1_05',q:'Qaysi filmda Arnold Schwarzenegger \"I\'ll be back\" degan?',opts:['Predator','Total Recall','The Terminator','Commando'],ans:2},
+{id:'s1_06',q:'\"Schindler\'s List\" rejissyori kim?',opts:['Martin Scorsese','Ridley Scott','James Cameron','Steven Spielberg'],ans:3},
+{id:'s1_07',q:'\"Fight Club\" filmida bosh ikki rolni kimlar o\'ynagan?',opts:['Tom Cruise va Brad Pitt','Matt Damon va Ben Affleck','Brad Pitt va Edward Norton','Keanu Reeves va Laurence Fishburne'],ans:2},
+{id:'s1_08',q:'\"Jurassic Park\" qaysi yilda chiqdi?',opts:['1990','1991','1993','1995'],ans:2},
+{id:'s1_09',q:'\"Gladiator\" filmida bosh qahramon ismi nima?',opts:['Marcus','Julius','Spartacus','Maximus'],ans:3},
+{id:'s1_10',q:'\"Home Alone\" filmida Kevin rolini kim o\'ynagan?',opts:['Jake Lloyd','Haley Joel Osment','Daniel Radcliffe','Macaulay Culkin'],ans:3},
+{id:'s1_11',q:'\"Pulp Fiction\" rejissyori kim?',opts:['Martin Scorsese','David Fincher','Christopher Nolan','Quentin Tarantino'],ans:3},
+{id:'s1_12',q:'\"The Silence of the Lambs\" filmida Hannibal Lecteri kim o\'ynagan?',opts:['Gary Oldman','Daniel Day-Lewis','Ian McKellen','Anthony Hopkins'],ans:3},
+{id:'s1_13',q:'\"Titanic\" filmida Leonardo DiCaprioning qahramon ismi nima?',opts:['James','John','Leo','Jack'],ans:3},
+{id:'s1_14',q:'\"Braveheart\" filmida Uilyam Uollesni kim o\'ynagan?',opts:['Russell Crowe','Kevin Costner','Liam Neeson','Mel Gibson'],ans:3},
+{id:'s1_15',q:'\"The Lion King\" (1994) animatsiyasini qaysi studiya chiqardi?',opts:['Pixar','DreamWorks','Warner Bros','Disney'],ans:3},
+{id:'s1_16',q:'\"Saving Private Ryan\" rejissyori kim?',opts:['Stanley Kubrick','Clint Eastwood','Oliver Stone','Steven Spielberg'],ans:3},
+{id:'s1_17',q:'\"Indiana Jones and the Raiders of the Lost Ark\" qaysi yilda chiqdi?',opts:['1980','1981','1983','1984'],ans:1},
+{id:'s1_18',q:'\"Good Will Hunting\" ssenariy muallifi kimlar?',opts:['Ron Howard va Tom Hanks','Quentin Tarantino','Steven Soderbergh','Matt Damon va Ben Affleck'],ans:3},
+{id:'s1_19',q:'\"The Shawshank Redemption\" Stephen Kingning qaysi kitobidan olingan?',opts:['Misery','Different Seasons','The Shining','It'],ans:1},
+{id:'s1_20',q:'\"Interstellar\" rejissyori kim?',opts:['J.J. Abrams','Ridley Scott','Steven Spielberg','Christopher Nolan'],ans:3},
+{id:'s1_21',q:'\"Avatar\" (2009) rejissyori kim?',opts:['Michael Bay','Steven Spielberg','Peter Jackson','James Cameron'],ans:3},
+{id:'s1_22',q:'\"The Lord of the Rings\" trilogiyasini kim suratga olgan?',opts:['Ridley Scott','Sam Raimi','Bryan Singer','Peter Jackson'],ans:3},
+{id:'s1_23',q:'\"Inception\" filmida Dom Cobb rolini kim o\'ynagan?',opts:['Brad Pitt','Tom Hardy','Cillian Murphy','Leonardo DiCaprio'],ans:3},
+{id:'s1_24',q:'\"Iron Man\" (2008) filmida Tony Stark rolini kim o\'ynagan?',opts:['Chris Evans','Chris Hemsworth','Benedict Cumberbatch','Robert Downey Jr.'],ans:3},
+{id:'s1_25',q:'\"The Truman Show\" (1998) filmida bosh rolni kim o\'ynagan?',opts:['Tom Hanks','Adam Sandler','Will Smith','Jim Carrey'],ans:3},
+{id:'s1_26',q:'\"Se7en\" (1995) rejissyori kim?',opts:['Joel Coen','Christopher Nolan','Bryan Singer','David Fincher'],ans:3},
+{id:'s1_27',q:'\"American Beauty\" (1999) rejissyori kim?',opts:['Steven Spielberg','Ridley Scott','Ron Howard','Sam Mendes'],ans:3},
+{id:'s1_28',q:'\"The Departed\" (2006) Oskarni qaysi kategoriyada yutdi?',opts:['Eng yaxshi aktyor','Eng yaxshi rejissyor','Eng yaxshi film','Eng yaxshi montaj'],ans:2},
+{id:'s1_29',q:'\"Toy Story\" (1995) kino tarixi uchun qanday muhim?',opts:['Birinchi 3D animatsiya','Birinchi Pixar filmi','Birinchi to\'liq metrajli kompyuter animatsiyasi','Birinchi Disney-Pixar hamkorlik filmi'],ans:2},
+{id:'s1_30',q:'\"Shrek\" (2001) filmida Shrek rolini kim ovoz bergan?',opts:['Jim Carrey','Eddie Murphy','Adam Sandler','Mike Myers'],ans:3},
+{id:'s1_31',q:'\"Spider-Man\" (Tobey Maguire, 2002) filmida bosh yovuz kuch kim?',opts:['Doctor Octopus','Venom','Sandman','Green Goblin'],ans:3},
+{id:'s1_32',q:'\"Batman Begins\" (2005) filmida Bryus Ueyni kim o\'ynagan?',opts:['Ben Affleck','Val Kilmer','Michael Keaton','Christian Bale'],ans:3},
+{id:'s1_33',q:'\"No Country for Old Men\" (2007) filmida Anton Chigurh rolini kim o\'ynagan?',opts:['Josh Brolin','Tommy Lee Jones','Woody Harrelson','Javier Bardem'],ans:3},
+{id:'s1_34',q:'\"There Will Be Blood\" (2007) filmida bosh rolni kim o\'ynagan?',opts:['Russell Crowe','Philip Seymour Hoffman','Sean Penn','Daniel Day-Lewis'],ans:3},
+{id:'s1_35',q:'\"Inglourious Basterds\" (2009) filmida Hans Landa rolini kim o\'ynagan?',opts:['Michael Fassbender','Ralph Fiennes','Daniel Brühl','Christoph Waltz'],ans:3},
+{id:'s1_36',q:'\"Memento\" (2000) filmining qaysi xususiyati uni noodatiy qiladi?',opts:['Hammasi qo\'shiqda aytilib boradi','Orqadan oldinga hikoya qilinadi','Bir aktyor 8 rolni o\'ynaydi','Hamma sahna bir xonada'],ans:1},
+{id:'s1_37',q:'\"A Beautiful Mind\" (2001) filmida aqliy kasallikda azoblanayotgan qahramonni kim o\'ynagan?',opts:['Geoffrey Rush','Edward Norton','Michael Fassbender','Russell Crowe'],ans:3},
+{id:'s1_38',q:'\"Slumdog Millionaire\" (2008) qaysi mamlakatda asosan suratga olingan?',opts:['Pakistan','Bangladesh','Sri Lanka','Hindiston'],ans:3},
+{id:'s1_39',q:'\"The Social Network\" (2010) filmida Mark Zuckerbergni kim o\'ynagan?',opts:['Andrew Garfield','Justin Timberlake','Armie Hammer','Jesse Eisenberg'],ans:3},
+{id:'s1_40',q:'\"Django Unchained\" (2012) filmida Django rolini kim o\'ynagan?',opts:['Will Smith','Idris Elba','Denzel Washington','Jamie Foxx'],ans:3},
+{id:'s1_41',q:'\"Mad Max: Fury Road\" (2015) rejissyori kim?',opts:['Michael Bay','Zack Snyder','Ridley Scott','George Miller'],ans:3},
+{id:'s1_42',q:'\"The Revenant\" (2015) filmida bosh rolni kim o\'ynagan?',opts:['Tom Hardy','Matt Damon','Christoph Waltz','Leonardo DiCaprio'],ans:3},
+{id:'s1_43',q:'\"La La Land\" (2016) rejissyori kim?',opts:['Wes Anderson','Darren Aronofsky','Barry Jenkins','Damien Chazelle'],ans:3},
+{id:'s1_44',q:'\"Get Out\" (2017) rejissyori kim?',opts:['Ryan Coogler','Ava DuVernay','Barry Jenkins','Jordan Peele'],ans:3},
+{id:'s1_45',q:'\"Parasite\" (2019) qaysi mamlakatning filmi?',opts:['Xitoy','Yaponiya','Tayvan','Janubiy Koreya'],ans:3},
+{id:'s1_46',q:'\"1917\" (2019) filmida ikkita askar qaysi urush davrida vazifa bajaradi?',opts:['Ikkinchi Jahon urushi','Koreys urushi','Vetnam urushi','Birinchi Jahon urushi'],ans:3},
+{id:'s1_47',q:'\"Whiplash\" (2014) filmida musiqa o\'qituvchisi Fletcher rolini kim o\'ynagan?',opts:['Philip Seymour Hoffman','Bryan Cranston','John Goodman','J.K. Simmons'],ans:3},
+{id:'s1_48',q:'\"Pan\'s Labyrinth\" (2006) rejissyori kim?',opts:['Pedro Almodóvar','Alfonso Cuarón','Alejandro González Iñárritu','Guillermo del Toro'],ans:3},
+{id:'s1_49',q:'\"Amélie\" (2001) filmida bosh qahramon qanday ish qiladi?',opts:['Shifokor','Kiyim tikuvchi','Rassomning assistent','Kafeda ofitsiantka'],ans:3},
+{id:'s1_50',q:'\"Leon: The Professional\" (1994) filmida Leon rolini kim o\'ynagan?',opts:['Harvey Keitel','Arnold Schwarzenegger','Bruce Willis','Jean Reno'],ans:3},
+{id:'s1_51',q:'\"The Usual Suspects\" (1995) filmida Keyser Söze kimligini qachon bilamiz?',opts:['Film boshida','Film o\'rtasida','Umuman bilmaymiz','Film oxirida'],ans:3},
+{id:'s1_52',q:'\"The Sixth Sense\" (1999) filmida bola nimani ko\'ra olishi haqida gapirib beradi?',opts:['O\'tmishni ko\'raman','Kelajakni ko
